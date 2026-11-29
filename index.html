@@ -161,6 +161,12 @@ header{display:flex;align-items:center;gap:8px}
 .news p{margin:0}
 .news .row{display:flex;justify-content:space-between;gap:8px}
 .tut .sizes,.tut .caption{display:none!important}
+/* v188: make tutorial mode obvious */
+.tut #prev,.tut #next{display:none}
+.tut #num{background:var(--c0);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:359px){.tut #num{font-size:13px;padding:5px 10px;letter-spacing:.04em}}
+.coach .row{position:relative}
+.coach .tsc{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .stepper .skip{width:auto;height:auto;min-width:0;border:0;background:none;border-radius:0;box-shadow:none;display:inline;line-height:1.2}
 .tut .app{padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
 .coach .row{display:flex;gap:8px;align-items:center;margin-top:auto}   /* v169: buttons sit at the bottom of the card */
@@ -242,6 +248,55 @@ dialog{border:0;border-radius:24px;padding:0;width:min(470px,calc(100vw - 24px))
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--help-bg:var(--surface); --help-deep:var(--bg); --help-soft:var(--surface); --help-edge:var(--line)} }
 #help{background:var(--help-bg);max-height:none;border:1.5px solid var(--ctl-edge)}   /* v122: same light tan edge as the controls */
 dialog::backdrop{background:transparent}
+/* v192: puzzle picker, prettier */
+#picker{margin:calc(env(safe-area-inset-top, 0px) + 10px) auto auto;background:var(--help-bg);border:1.5px solid var(--ctl-edge)}
+#picker .icon-btn{background:var(--help-soft);border-color:var(--help-edge);display:grid;place-items:center;padding:0}
+#picker .icon-btn svg{display:block}   /* v196: center the X */
+#picker[open] .pick{animation:pickIn .3s ease-out both}
+@keyframes pickIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#picker[open] .pick{animation:none}}
+.pick{padding:20px 20px 14px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:14px;outline:none;max-height:calc(100dvh - 40px - env(safe-area-inset-top, 0px))}
+.pick h2{font-family:var(--display);font-size:30px;letter-spacing:-.02em;margin:0;line-height:1.05}
+.pick-prog{display:grid;gap:6px}
+.pick-bar{height:8px;border-radius:99px;background:var(--help-deep);overflow:hidden}
+.pick-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3));min-width:8px}
+.pick-sum{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+.pick-go{display:flex;align-items:center;gap:0;background:var(--help-soft);border:1.5px solid var(--help-edge);border-radius:999px;padding:6px 8px 6px 14px;font-weight:600;font-size:15px}
+.pick-go label{display:flex;color:var(--muted)}
+.pick-go #pickGoBtn{visibility:hidden;padding-block:6px;flex:none}
+.pick-go.ready #pickGoBtn{visibility:visible}   /* v218: Go appears once there's a match */
+.pick-grid button.hit{box-shadow:0 0 0 2.5px #2f62d9}   /* v213: search match = blue ring (picker blue, deepened to show on blue tiles); the current puzzle keeps its black ring */
+.pick-go label{color:var(--muted);white-space:nowrap}
+.pick-go input{flex:1;min-width:0;width:0;font:inherit;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 10px;border:0;background:transparent;color:var(--ink);outline:none;-moz-appearance:textfield}
+.pick-go input::-webkit-outer-spin-button,.pick-go input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pick-go input::placeholder{color:var(--muted);opacity:.55;font-weight:500}
+.pick-go .btn{border-radius:999px;padding-inline:20px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:120px;padding:3px;scroll-behavior:auto}
+.pick-grid button{position:relative;height:46px;border-radius:12px;border:0;color:var(--ink);font:inherit;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;transition:transform .12s}
+.pick-grid button:active{transform:scale(.94)}
+/* v194: every square starts as a light shade of its game color, and turns full color once that puzzle is started */
+.pick-grid .k0{background:color-mix(in srgb,var(--c0) 36%,var(--help-soft))} .pick-grid .k1{background:color-mix(in srgb,var(--c1) 42%,var(--help-soft))}
+.pick-grid .k2{background:color-mix(in srgb,var(--c2) 36%,var(--help-soft))} .pick-grid .k3{background:color-mix(in srgb,var(--c3) 36%,var(--help-soft))}   /* v196: a little darker */
+.pick-grid .on.k0{background:var(--c0)} .pick-grid .on.k1{background:var(--c1)} .pick-grid .on.k2{background:var(--c2)} .pick-grid .on.k3{background:var(--c3)}
+.pick-grid .on{color:#141b2d}
+.pick-grid button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:9px;line-height:1;color:#141b2d}   /* v199: smaller dot and star */
+.pick-grid .cur{box-shadow:0 0 0 2.5px var(--ink)}
+.pick-key{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pick-key span{display:inline-flex;align-items:center;gap:4px}
+.pick-key .sw svg{display:block}
+.pick-key .sw{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:var(--c0);color:#141b2d;font-size:7.5px;font-style:normal;line-height:1}   /* v199: coral key tiles */
+.pick-key .sw.lt{background:color-mix(in srgb,var(--c0) 36%,var(--help-soft))}
+.stepper .when{cursor:pointer}
+/* v191: the arrows are gone; the puzzle number is a big tappable pill that opens the picker */
+#prev,#next{display:none}
+/* v193: the picker button matches the TUTORIAL pill's size and shape, in blue */
+body:not(.tut) .stepper .when{display:block;min-width:0;transition:transform .12s;outline:none;-webkit-tap-highlight-color:transparent}
+body:not(.tut) .stepper .when:focus-visible #num{box-shadow:0 0 0 2.5px var(--ink)}
+body:not(.tut) .stepper .when:active{transform:scale(.96)}
+body:not(.tut) #num{display:inline-flex;align-items:center;gap:7px;background:var(--c3);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+body:not(.tut) #num::after{content:"";width:6px;height:6px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+body:not(.tut) .stepper .date{display:none}
+@media (max-width:359px){body:not(.tut) #num{font-size:13px;padding:5px 8px;letter-spacing:0;gap:4px} body:not(.tut) #num::after{width:5px;height:5px;margin-top:-3px}}
 .help{padding:22px 22px 48px;display:grid;gap:22px;max-height:88vh;max-height:calc(100dvh - 70px - env(safe-area-inset-top, 0px));   /* v120: ends 60px above the bottom */overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .help h2{font-family:var(--display);font-size:32px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}
@@ -331,7 +386,7 @@ dialog::backdrop{background:transparent}
     </div>
     <div class="stepper">
       <button id="prev" aria-label="Previous puzzle">‹</button>
-      <span class="when"><b id="num">No. 1</b><span class="date" id="date"></span></span>
+      <span class="when" role="button" tabindex="0" aria-label="Choose a puzzle"><b id="num">No. 1</b><span class="date" id="date"></span></span>
       <button id="next" aria-label="Next puzzle">›</button>
     </div>
     <button class="icon-btn" id="helpBtn" aria-label="How to play">?</button>
@@ -363,6 +418,15 @@ dialog::backdrop{background:transparent}
 
 </div>
 
+<dialog id="picker" aria-labelledby="pickTitle">   <!-- v190: puzzle picker -->
+  <div class="pick" tabindex="-1" autofocus>
+    <div class="help-head"><h2 id="pickTitle">Puzzles</h2><button class="icon-btn" id="pickX" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <p class="pick-sum" id="pickSum"></p>
+    <form class="pick-go" id="pickForm" role="search"><label for="pickNum" aria-label="Find a puzzle number"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></label><input id="pickNum" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="go"><button class="btn primary" type="submit" id="pickGoBtn">Go</button></form>
+    <div class="pick-grid" id="pickGrid"></div>
+    <p class="pick-key"><span><b class="sw lt"></b>unsolved</span><span><b class="sw lt"><svg viewBox="0 0 10 10" width="6" height="6" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></b>started</span><span><b class="sw"></b>solved</span><span><b class="sw"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4-5.6-5.1 7.5-.8z"/></svg></b>perfect</span></p>
+  </div>
+</dialog>
 <dialog id="help" aria-labelledby="helpTitle">
   <div class="help" id="helpBody" tabindex="-1" autofocus>
     <div class="help-head">
@@ -427,7 +491,7 @@ dialog::backdrop{background:transparent}
     <button class="btn primary" id="helpClose">Let's play</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 187</p>
+    <p class="ver">Version 218</p>
   </div>
 </dialog>
 
@@ -540,7 +604,7 @@ function paint(flashOrb){
     reads.querySelectorAll('.flash').forEach(s => s.classList.remove('flash'))));
 }
 function chrome(){
-  $('num').textContent = 'No. ' + (day + 1);
+  $('num').textContent = 'Puzzle ' + (day + 1);   // v215
   $('date').textContent = 'of ' + BANK[n].length;
   $('prev').disabled = day === 0; $('next').disabled = day >= BANK[n].length - 1;
   document.querySelectorAll('.sizes button').forEach(b => {
@@ -564,13 +628,13 @@ function chrome(){
   document.body.classList.toggle('solved', S.done && !cards); document.body.classList.toggle('cipherview', cards);
   lede(cards ? 'This is a centuries-old cipher. Picture a decoder card with holes. Upright, it shows the coral word. Turn it a quarter clockwise and it shows the yellow word, and so on. Solving the puzzle cuts the correct decoder card.' : '');
   if (tut){
-    $('num').textContent = 'Tutorial'; $('date').innerHTML = S.done ? '' : '<button class="skip" id="tSkip">Skip</button>'; $('prev').disabled = $('next').disabled = true;
+    $('num').textContent = 'Tutorial'; $('date').innerHTML = '';   /* v189: the X at top right replaces Skip */ $('prev').disabled = $('next').disabled = true;
     $('controls').hidden = true;
   } else $('clock').hidden = false;
   coach();
 }
 function coach(){
-  const c = $('coach'); c.hidden = !tut; document.body.classList.toggle('tut', tut); $('helpBtn').disabled = tut;   /* v130: no help during the tutorial */ if (!tut){ fit(); return; }
+  const c = $('coach'); c.hidden = !tut; document.body.classList.toggle('tut', tut); const hb = $('helpBtn'); hb.disabled = false; hb.textContent = tut ? '✕' : '?'; hb.setAttribute('aria-label', tut ? 'Leave the tutorial' : 'How to play');   /* v189: in the tutorial the ? becomes an X that leaves it */ if (!tut){ fit(); return; }
   const T = [
     '<p><b>Welcome!</b> Four words hide in this grid, one per color. The bars under the grid show what each color spells now. Right now they\'re scrambled.</p><p>Striped tiles are already correct and never change. The theme, <b>Let\'s play</b>, is your clue.</p><div class="row"><button class="btn primary" id="tNext">Next</button></div>',
     '<p><b>Tap the W</b> in the top row.</p>',
@@ -585,7 +649,7 @@ function coach(){
     if (!k) return h;
     const b = '<button class="btn" id="tBack">Back</button>';
     return h.includes('</div>') ? h.replace(/<\/div>$/, b + '</div>') : h + '<div class="row">' + b + '</div>';
-  });
+  }).map((h, k, a) => h.replace('<div class="row">', '<div class="row"><span class="tsc">Step ' + (k + 1) + ' of ' + a.length + '</span>'));   // v188: step counter, centered between the buttons
   // Keep the card one height through the guided steps, so the board does not change size between steps.
   if (!(S.done && showCipher) && !c.style.minHeight){
     let h = 0;
@@ -861,7 +925,7 @@ function sizeHelp(){
 }
 addEventListener('resize', () => { if ($('help').open) sizeHelp(); });
 function openHelp(){ wipeArmed = false; $('wipe').textContent = 'Erase my progress and start fresh'; drawHelp(); $('help').showModal(); sizeHelp(); $('helpBody').scrollTop = 0; }
-$('helpBtn').onclick = openHelp;
+$('helpBtn').onclick = () => tut ? endTut() : openHelp();
 document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });   // v131
 let wipeArmed = false;
 $('wipe').onclick = () => {
@@ -875,6 +939,59 @@ $('helpClose').onclick = () => $('help').close();
 $('replayTut').onclick = () => { $('help').close(); startTut(); window.scrollTo(0, 0); };
 $('helpX').onclick = () => $('help').close();
 $('help').addEventListener('click', e => { if (e.target === $('help')) $('help').close(); });
+// v190: puzzle picker — tap "No. 12 of 365" to see every puzzle in this size and jump to one
+const SIZE_NAME = {4: 'Small', 5: 'Medium', 6: 'Large'};
+function pickState(i){
+  const q = BANK[n][i], sv = store.get(n + ':' + i);
+  if (!sv || (sv.g ? sv.g !== q.g : q.e)) return '';
+  if (sv.done){
+    const pr = [...q.i].reduce((a, c, k) => a + ((+c - +q.s[k] + 4) & 3), 0);
+    return !sv.hints && sv.turns <= pr ? 'star' : 'done';
+  }
+  return sv.started || sv.turns ? 'start' : '';
+}
+function openPicker(){
+  if (tut) return;
+  const g = $('pickGrid'), N = BANK[n].length; let solved = 0, stars = 0, html = '';
+  for (let i = 0; i < N; i++){
+    const st = pickState(i); if (st === 'done' || st === 'star') solved++; if (st === 'star') stars++;
+    const lab = st === 'star' ? ', perfect' : st === 'done' ? ', solved' : st === 'start' ? ', started' : '';
+    const mark = st === 'star' ? '★' : st === 'start' ? '●' : '';   // v197: full color alone means solved
+    html += '<button type="button" data-i="' + i + '" class="k' + (i % 4) + (st === 'done' || st === 'star' ? ' on' : '') + (i === day ? ' cur' : '') + '"' + (i === day ? ' aria-current="true"' : '') + ' aria-label="No. ' + (i + 1) + lab + '">' + (i + 1) + (mark ? '<i aria-hidden="true">' + mark + '</i>' : '') + '</button>';
+  }
+  g.innerHTML = html;
+  $('pickTitle').textContent = SIZE_NAME[n] + ' puzzles';
+  $('pickSum').textContent = solved + ' of ' + N + ' solved' + (stars ? ' · ' + stars + ' perfect' : '');
+  const inp = $('pickNum'); inp.value = ''; inp.placeholder = 'Go to puzzle…'; inp.maxLength = String(N).length; g.classList.remove('searching'); $('pickForm').classList.remove('ready');   // v209: as many digits as the biggest puzzle number; v212: start with no search ring
+  g.style.paddingBottom = ''; $('picker').showModal();
+  // v211: fixed room below the last row, so it can always scroll up to the third row from the top; nothing changes size when the number pad comes or goes
+  { const b0 = g.firstElementChild; if (b0) g.style.paddingBottom = Math.max(3, g.clientHeight - 2 * (b0.offsetHeight + 7) - b0.offsetHeight - 4) + 'px'; }
+  g.scrollTop = 0; const cur = g.querySelector('.cur'); if (cur) g.scrollTop = cur.getBoundingClientRect().top - g.getBoundingClientRect().top - g.clientHeight / 2 + cur.offsetHeight / 2;
+}
+function pickGo(i){ $('picker').close(); if (i !== day){ day = i; load(); } }
+$('pickGrid').onclick = e => { const b = e.target.closest('button'); if (b) pickGo(+b.dataset.i); };
+// v204: live search — the grid scrolls to the first number that starts with what you've typed, and highlights it
+function pickHit(){ return $('pickGrid').querySelector('.hit'); }
+$('pickNum').addEventListener('input', () => {
+  const inp = $('pickNum'); inp.value = inp.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, String(BANK[n].length).length);
+  const g = $('pickGrid'), q = inp.value, old = pickHit(); if (old) old.classList.remove('hit');
+  const hit = q && ([...g.children].find(b => String(+b.dataset.i + 1).startsWith(q)) || g.lastElementChild);   // v206: past the end means the last puzzle
+  const to = hit || g.querySelector('.cur');
+  if (hit) hit.classList.add('hit');
+  g.classList.toggle('searching', !!hit); $('pickForm').classList.toggle('ready', !!hit);
+  // v210: while searching, the match sits two rows below the top so the number pad can't cover it and you still see the rows above it.
+  // Near the end of the list, just enough extra room is added at the bottom for that, and none otherwise.
+  if (hit) g.scrollTop += hit.getBoundingClientRect().top - g.getBoundingClientRect().top - 2 * (hit.offsetHeight + 7) - 4;
+  else if (to) g.scrollTop += to.getBoundingClientRect().top - g.getBoundingClientRect().top - g.clientHeight / 2 + to.offsetHeight / 2;
+});
+// v208: scrolling the grid by hand puts the number pad away
+for (const ev of ['touchmove', 'wheel']) $('pickGrid').addEventListener(ev, () => { if (document.activeElement === $('pickNum'))$('pickNum').blur(); }, {passive: true});
+$('pickForm').onsubmit = e => { e.preventDefault(); const h = pickHit(); if (h) pickGo(+h.dataset.i); else $('pickNum').select(); };
+$('pickX').onclick = () => $('picker').close();
+$('picker').addEventListener('close', () => { const w = document.querySelector('.stepper .when'); if (document.activeElement === w) w.blur(); });   // v195: no focus box on the pill after the picker closes
+$('picker').addEventListener('click', e => { if (e.target === $('picker')) $('picker').close(); });
+document.querySelector('.stepper .when').onclick = openPicker;
+document.querySelector('.stepper .when').onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPicker(); } };
 $('help').addEventListener('close', () => { clearTimeout(demoTimer); store.set('seenHelp', 1); });
 $('help').addEventListener('cancel', () => {});
 $('cipher').onclick = () => { showCipher = !showCipher; chrome(); if ($('help').open) sizeHelp(); };

@@ -359,6 +359,7 @@ body:not(.tut) .stepper .date{display:none}
 .help .jh .fig{margin:12px 0 4px}
 .help .jh .cap{text-align:center;color:var(--muted);font-size:14px;margin-top:2px}
 .help{gap:18px}
+.help .jh.opts .opt{margin:12px 0}
 .help .rule{border:0;border-top:1px solid var(--line);margin:0;width:100%}   /* buttons sit 10px apart instead of the 22px section gap */
 @media (prefers-reduced-motion: reduce){
   .themeline b.fresh{animation:none}
@@ -439,7 +440,7 @@ body:not(.tut) .stepper .date{display:none}
     <section class="jh">
       <h3>Concept</h3>
       <p>Four words are hidden in the grid, one for each color. Read a color's tiles left to right and top to bottom, like a page, to see what it spells. The bars under the grid show what each color spells right now.</p>
-      <p>Tiles are linked in groups of four called <b>pinwheels</b>. Each pinwheel holds one tile of each color. Turning it moves its four colors one tile clockwise. The letters never move, so one turn changes one letter in each bar.</p>
+      <p>Tiles are linked in groups of four called <b>pinwheels</b>. Each pinwheel holds one tile of each color. Turning it moves its four colors one tile clockwise. The letters never move, so one turn changes one letter in each bar. Every tile belongs to exactly one pinwheel. Small puzzles have 4 pinwheels, Medium 6 and Large 9.</p>
       <div class="fig" aria-hidden="true">
         <div class="pair">
           <div class="col"><span class="lab">Before</span><div class="mini" id="fig2a"></div><div class="strips" id="fig2as"></div></div>
@@ -466,6 +467,7 @@ body:not(.tut) .stepper .date{display:none}
         <li><b>Hint</b> turns one pinwheel into place and stripes it, so it can't be turned again.</li>
         <li><b>Undo</b> takes back your last turn. <b>Reset</b> puts the colors back where they started.</li>
         <li><b>Par</b> is the fewest turns that solve the puzzle. Your turns, time and hints appear above the buttons. Undo does not take a turn off the count. Solve at or under par with no hints for a <b>Perfect</b>.</li>
+        <li>Tap the puzzle number at the top to jump to any puzzle.</li>
       </ul>
     </section>
 
@@ -484,14 +486,16 @@ body:not(.tut) .stepper .date{display:none}
       <p>In the game, each color is one turn of that decoder card. Coral is the card upright, and each color after it is one more quarter turn clockwise. Solving the puzzle cuts the card. After you solve, tap <b>Show cipher</b> to see it.</p>
     </section>
 
-    <hr class="rule">
+    <section class="jh opts">
+      <h3>Options</h3>
     <label class="opt"><input type="checkbox" id="quick"> Turn a pinwheel on the first tap (faster, skips the outline)</label>
     <label class="opt"><input type="checkbox" id="hideTheme"> Hide the theme until I tap it (harder; tapping counts as a hint)</label>
     <label class="opt"><input type="checkbox" id="shapes"> Add a shape to each color (helps if colors are hard to tell apart)</label>
-    <button class="btn primary" id="helpClose">Let's play</button>
+    </section>
+    <button class="btn primary" id="helpClose">Back to the puzzle</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 218</p>
+    <p class="ver">Version 226</p>
   </div>
 </dialog>
 
@@ -636,10 +640,10 @@ function chrome(){
 function coach(){
   const c = $('coach'); c.hidden = !tut; document.body.classList.toggle('tut', tut); const hb = $('helpBtn'); hb.disabled = false; hb.textContent = tut ? '✕' : '?'; hb.setAttribute('aria-label', tut ? 'Leave the tutorial' : 'How to play');   /* v189: in the tutorial the ? becomes an X that leaves it */ if (!tut){ fit(); return; }
   const T = [
-    '<p><b>Welcome!</b> Four words hide in this grid, one per color. The bars under the grid show what each color spells now. Right now they\'re scrambled.</p><p>Striped tiles are already correct and never change. The theme, <b>Let\'s play</b>, is your clue.</p><div class="row"><button class="btn primary" id="tNext">Next</button></div>',
+    '<p><b>Welcome!</b> Four words hide in this grid, one per color. The bars under the grid show what each color spells. Right now they\'re scrambled.</p><p>Striped tiles are already correct and never change. The theme, <b>Let\'s play</b>, is your clue.</p><div class="row"><button class="btn primary" id="tNext">Next</button></div>',
     '<p><b>Tap the W</b> in the top row.</p>',
-    '<p>The outlined tiles are one <b>pinwheel</b>. It has four linked tiles, one of each color. The letters the pinwheel controls are highlighted in the bars below. <b>Tap the W again to turn the pinwheel.</b></p>',
-    '<p>The pinwheel\'s colors each moved one tile clockwise. The letters stayed put. The yellow bar now reads <b>WOIN</b>. For <i>Let\'s play</i>, that could be <b>WORD</b>, so yellow needs to land on R and D instead of I and N.</p><p><b>Tap the R.</b></p>',
+    '<p>These four outlined tiles are a <b>pinwheel</b> with one tile of each color. They turn together. The letters the pinwheel controls are highlighted in the bars below. <b>Tap the W again to turn the pinwheel.</b></p>',
+    '<p>Each color in the pinwheel moved one tile clockwise, but the letters stayed put. The yellow bar now reads <b>WOIN</b>. That could be <b>WORD</b>, a good fit for our theme. Two more pinwheels need to turn, one to land yellow on the R and one on the D.</p><p><b>Tap the R.</b></p>',
     '<p>Every tile belongs to exactly one pinwheel. The four striped corners are a pinwheel too, already in place. Small puzzles have 4 pinwheels, Medium 6 and Large 9.</p><p><b>Tap the R again to turn the pinwheel.</b> Watch the yellow bar below.</p>',
     '<p>The yellow bar now reads <b>WORN</b>, one letter off. The other bars changed too. Every turn changes one letter in each bar.</p><p><b>Tap the D.</b></p>',
     '<p>The fourth and final pinwheel is now outlined. <b>Tap the D again to turn it and solve the puzzle.</b></p>',

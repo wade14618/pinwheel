@@ -278,21 +278,22 @@ dialog::backdrop{background:transparent}
 .pick-go input::-webkit-outer-spin-button,.pick-go input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pick-go input::placeholder{color:var(--muted);opacity:.55;font-weight:500}
 .pick-go .btn{border-radius:999px;padding-inline:20px}
+.pick-grid,.pick-key{--pick-cream:color-mix(in srgb,#8a6d3b 20%,var(--help-soft))}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:120px;padding:3px;scroll-behavior:auto}
 .pick-grid button{position:relative;height:46px;border-radius:12px;border:0;color:var(--ink);font:inherit;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;transition:transform .12s}
 .pick-grid button:active{transform:scale(.94)}
 /* v194: every square starts as a light shade of its game color, and turns full color once that puzzle is started */
-.pick-grid .k0,.pick-grid .k1,.pick-grid .k2,.pick-grid .k3{background:color-mix(in srgb,var(--c0) 36%,var(--help-soft))}   /* v235: every picker tile is coral, like the key */
+.pick-grid .k0,.pick-grid .k1,.pick-grid .k2,.pick-grid .k3{background:var(--pick-cream)}   /* v242: unsolved and started a neutral cream, solved and perfect blue (v241 yellow/coral, v238-240 blue, v235 coral) */
 
-.pick-grid .on.k0,.pick-grid .on.k1,.pick-grid .on.k2,.pick-grid .on.k3{background:var(--c0)}
+.pick-grid .on.k0,.pick-grid .on.k1,.pick-grid .on.k2,.pick-grid .on.k3{background:var(--c3)}
 .pick-grid .on{color:#141b2d}
 .pick-grid button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:9px;line-height:1;color:#141b2d}   /* v199: smaller dot and star */
 .pick-grid .cur{box-shadow:0 0 0 2.5px var(--ink)}
 .pick-key{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .pick-key span{display:inline-flex;align-items:center;gap:4px}
 .pick-key .sw svg{display:block}
-.pick-key .sw{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:var(--c0);color:#141b2d;font-size:7.5px;font-style:normal;line-height:1}   /* v199: coral key tiles */
-.pick-key .sw.lt{background:color-mix(in srgb,var(--c0) 36%,var(--help-soft))}
+.pick-key .sw{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:var(--c3);color:#141b2d;font-size:7.5px;font-style:normal;line-height:1}   /* v199: coral key tiles */
+.pick-key .sw.lt{background:var(--pick-cream)}
 .stepper .when{cursor:pointer}
 /* v191: the arrows are gone; the puzzle number is a big tappable pill that opens the picker */
 #prev,#next{display:none}
@@ -502,7 +503,7 @@ body:not(.tut) .stepper .date{display:none}
     <button class="btn primary" id="helpClose">Back to the puzzle</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 237</p>
+    <p class="ver">Version 246</p>
   </div>
 </dialog>
 

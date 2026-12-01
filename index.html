@@ -504,7 +504,7 @@ body:not(.tut) .stepper .date{display:none}
     <button class="btn primary" id="helpClose">Back to the puzzle</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 257</p>
+    <p class="ver">Version 258</p>
   </div>
 </dialog>
 
@@ -768,8 +768,8 @@ const NEWS = 'news-tutorial3';   // v180: bump the key to announce something new
 function newsDone(){ store.set(NEWS, 1); $('news').hidden = true; }
 function newsPlace(){ const r = $('board').getBoundingClientRect(); if (r.height) $('news').style.setProperty('--ny', (r.top + r.height / 2) + 'px'); }
 addEventListener('resize', () => { if (!$('news').hidden) newsPlace(); });
-function startTut(){ newsDone();  if (!tut) tutBack = {n, day}; tut = true; tstep = 0; load(); }
-function endTut(){ tut = false; store.set('tutored', 1); store.set('seenHelp', 1); n = tutBack.n; day = tutBack.day; load(); window.scrollTo(0, 0); }
+function startTut(){ newsDone();  if (!tut) tutBack = {n, day}; tut = true; tstep = 0; $('coach').style.minHeight = ''; load(); }   // v258: forget the last card height (the cipher page sets a taller one)
+function endTut(){ $('coach').style.minHeight = ''; tut = false; store.set('tutored', 1); store.set('seenHelp', 1); n = tutBack.n; day = tutBack.day; load(); window.scrollTo(0, 0); }
 function lede(html){ const c = $('caption'); c.innerHTML = html || ''; c.hidden = !html; }
 function startClock(){
   if (tick) return;

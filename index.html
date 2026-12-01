@@ -62,6 +62,7 @@ header{display:flex;align-items:center;gap:8px}
 .help:focus{outline:none}
 #helpX{width:46px;height:46px;display:grid;place-items:center;padding:0;box-shadow:0 1px 4px rgba(19,28,51,.10)}   /* v91: the help panel takes focus on open, so Safari does not ring the close button */
 .icon-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:800}
+#helpBtn{display:inline-grid;place-items:center;padding:0}   /* v255: center the tutorial X */
 
 .stepper{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums}
 .stepper button{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);line-height:1}
@@ -447,7 +448,7 @@ body:not(.tut) .stepper .date{display:none}
 
     <section class="jh">
       <h3>Concept</h3>
-      <p>Four words are hidden in the grid, one for each color. Read a color's tiles left to right and top to bottom, like a page, to see what it spells. The bars under the grid show what each color spells right now.</p>
+      <p>Four words are hidden in the grid, one for each color. <b>You move the colors, not the letters.</b> Read a color's tiles left to right and top to bottom, like a page, to see what it spells. The bars under the grid show what each color spells right now.</p>
       <p>Tiles are linked in groups of four called <b>pinwheels</b>. Each pinwheel holds one tile of each color. Turning it moves its four colors one tile clockwise. The letters never move, so one turn changes one letter in each bar. Every tile belongs to exactly one pinwheel. Small puzzles have 4 pinwheels, Medium 6 and Large 9.</p>
       <div class="fig" aria-hidden="true">
         <div class="pair">
@@ -503,7 +504,7 @@ body:not(.tut) .stepper .date{display:none}
     <button class="btn primary" id="helpClose">Back to the puzzle</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 247</p>
+    <p class="ver">Version 256</p>
   </div>
 </dialog>
 
@@ -646,13 +647,13 @@ function chrome(){
   coach();
 }
 function coach(){
-  const c = $('coach'); c.hidden = !tut; document.body.classList.toggle('tut', tut); const hb = $('helpBtn'); hb.disabled = false; hb.textContent = tut ? '✕' : '?'; hb.setAttribute('aria-label', tut ? 'Leave the tutorial' : 'How to play');   /* v189: in the tutorial the ? becomes an X that leaves it */ if (!tut){ fit(); return; }
+  const c = $('coach'); c.hidden = !tut; document.body.classList.toggle('tut', tut); const hb = $('helpBtn'); hb.disabled = false; hb.innerHTML = tut ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>' : '?';   /* v256: the same drawn X as the help and picker close buttons (v255's // comment cut off the rest of this line) */ hb.setAttribute('aria-label', tut ? 'Leave the tutorial' : 'How to play');   /* v189: in the tutorial the ? becomes an X that leaves it */ if (!tut){ fit(); return; }
   const T = [
-    '<p><b>Welcome!</b> Four words hide in this grid, one per color. The bars under the grid show what each color spells. Right now they\'re scrambled.</p><p>Striped tiles are already correct and never change. The theme, <b>Farm animals</b>, is your clue.</p><div class="row"><button class="btn primary" id="tNext">Next</button></div>',
-    '<p>The game is built on <b>pinwheels</b>, groups of four linked tiles with one of each color. The four tiles turn together.</p><p><b>Tap the D</b> in the top row to show its pinwheel.</p>',
-    '<p>The dotted line connects the D\'s pinwheel. The letters it controls are highlighted in the bars below.</p><p><b>Tap the D again to turn the pinwheel.</b></p>',
-    '<p>Each color moved one tile clockwise, but the letters stayed put. Yellow now reads <b>DUAT</b>, which could be <b>DUCK</b>. Two more pinwheels need to turn, one to land yellow on the C and one on the K.</p><p><b>Tap the C.</b></p>',
-    '<p>Every tile belongs to exactly one pinwheel. The striped corners are a pinwheel too, already in place.</p><p><b>Tap the C again and watch the yellow bar.</b></p>',
+    '<p><b>The goal:</b> find the four hidden words.<br><b>The twist:</b> you move the colors, not the letters.</p><p>When you\'re done, each bar under the grid spells a word that fits the theme, <b>Farm animals</b>.</p><div class="row"><button class="btn primary" id="tNext">Next</button></div>',
+    '<p><b>Tap the D</b> in the top row to see which tiles are linked to it.</p>',
+    '<p>The dotted line connects four tiles, one of each color. Their letters are highlighted in the bars below.</p><p><b>Tap the D again to rotate the four colors.</b></p>',
+    '<p>Each color moved one tile clockwise. The yellow bar now reads <b>DUAT</b>, which could be <b>DUCK</b>. Two more turns are needed, one for the C and one for the K.</p><p><b>Tap the C.</b></p>',
+    '<p>A group of four linked tiles is called a <b>pinwheel</b>. Every tile belongs to exactly one. The striped corners are a pinwheel too, already correct.</p><p><b>Tap the C again and watch the yellow bar.</b></p>',
     '<p>The yellow bar now reads <b>DUCT</b>, one letter off. The other bars changed too. Every turn changes one letter in each bar.</p><p><b>Tap the K.</b></p>',
     '<p>The dotted line now connects the fourth and final pinwheel. <b>Tap the K again to turn it and solve the puzzle.</b></p>',
     '<p><b>Solved!</b> All four words appeared at once: GOAT, DUCK, LAMB and MULE.</p><div class="row"><button class="btn primary" id="tCards">Next</button></div>',
@@ -756,6 +757,8 @@ function fit(){
   if (!S.done) tutBw = $('board').getBoundingClientRect().width;
 }
 addEventListener('resize', () => { $('coach').style.minHeight = ''; if (tut) coach(); else fit(); });
+// v248: the card height is measured on load, maybe before the web font arrives (a wider fallback font makes it too tall). Measure again once fonts are ready.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (tut && !S.done){ $('coach').style.minHeight = ''; coach(); } });
 let tutBack = {n: 4, day: 0};
 const tutBackLabel = () => {
   const size = tutBack.n === 5 ? 'Medium ' : tutBack.n === 6 ? 'Large ' : '';

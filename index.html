@@ -504,7 +504,7 @@ body:not(.tut) .stepper .date{display:none}
     <button class="btn primary" id="helpClose">Back to the puzzle</button>
     <button class="btn" id="replayTut">Play the tutorial</button>
     <button class="btn" id="wipe">Erase my progress and start fresh</button>
-    <p class="ver">Version 256</p>
+    <p class="ver">Version 257</p>
   </div>
 </dialog>
 
@@ -805,6 +805,8 @@ function swapLetters(i, olds){
     const was = P.g[o[j]], now = P.g[+sp.dataset.cell]; if (was === now) return;
     sp.dataset.old = was; sp.style.setProperty('--sd', dur + 's');
     sp.innerHTML = '<i class="nl">' + now + '</i>'; sp.classList.add('swap');
+    // v257: once the roll and pop are over, put the plain letter back, so the animation does not replay when the bars are hidden and shown again (Show cipher / Show grid)
+    setTimeout(() => { if (sp.classList.contains('swap')){ sp.classList.remove('swap'); sp.textContent = now; delete sp.dataset.old; } }, dur * 1000 + 450);
   });
 }
 // v89: each tile's new color sweeps in from the tile it came from (the previous tile in the pinwheel; the next one for Undo).
@@ -871,6 +873,7 @@ async function win(){
   document.querySelectorAll('.tile').forEach(t => t.classList.remove('mate'));
   paint();
   if (lastSwap && !reduced) swapLetters(lastSwap.i, lastSwap.olds);   // v231: paint() rebuilt the bars, so roll the winning letters again
+  lastSwap = null;
   chrome();   // v140: the status line and buttons switch to Solved in place, with no blank moment
   if (!tut && $('help').open) sizeHelp();
   if (reduced) return;
